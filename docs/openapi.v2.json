@@ -158,10 +158,10 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "dm.read",
-              "users.read",
               "dm.write",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -217,8 +217,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "dm.read",
+              "tweet.read",
               "dm.write",
               "users.read"
             ]
@@ -1490,9 +1490,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
+              "tweet.read",
               "users.read",
-              "tweet.read"
+              "broadcast.read"
             ]
           },
           {
@@ -1803,8 +1803,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -1972,8 +1972,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -2155,8 +2155,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -2702,8 +2702,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -3611,8 +3611,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.read",
-              "users.read"
+              "users.read",
+              "dm.read"
             ]
           },
           {
@@ -3794,9 +3794,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "dm.write",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -3906,9 +3906,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "dm.write",
               "tweet.read",
-              "dm.write"
+              "users.read"
             ]
           },
           {
@@ -3919,7 +3919,7 @@
           "Chat"
         ],
         "summary": "Delete a Chat Conversation Using the Legacy Route",
-        "description": "Deletes a Chat conversation for the authenticated user only; other participants keep it. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Deleting a pending message request's conversation deletes the request, like Delete in the X app. Legacy route: prefer `POST /2/chat/conversations/{id}/delete`, which takes the same request and returns the same response.",
+        "description": "Deletes a Chat conversation for the authenticated user only; other participants keep it. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Deleting a pending message request's conversation deletes the request, like Delete in the X app. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted. Legacy route: prefer `POST /2/chat/conversations/{id}/delete`, which takes the same request and returns the same response.",
         "externalDocs": {
           "url": "https://developer.x.com/"
         },
@@ -3980,8 +3980,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "tweet.read",
-              "dm.read"
+              "dm.read",
+              "tweet.read"
             ]
           },
           {
@@ -4050,9 +4050,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
               "tweet.read",
-              "users.read"
+              "users.read",
+              "dm.write"
             ]
           },
           {
@@ -4126,8 +4126,8 @@
           {
             "OAuth2UserToken": [
               "dm.read",
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -4207,8 +4207,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
+              "users.read",
               "dm.write"
             ]
           },
@@ -4282,9 +4282,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "dm.write",
-              "users.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -4368,9 +4368,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
               "tweet.read",
-              "users.read"
+              "users.read",
+              "dm.write"
             ]
           },
           {
@@ -4454,9 +4454,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "tweet.read",
               "dm.write",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -4604,8 +4604,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
               "tweet.read",
+              "dm.write",
               "users.read"
             ]
           },
@@ -4692,7 +4692,7 @@
           "Chat"
         ],
         "summary": "Unarchive a Chat Conversation Using the Legacy Route",
-        "description": "Unarchives a Chat conversation for the authenticated user only. Unarchiving a conversation that is not archived changes nothing. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Legacy route: prefer `POST /2/chat/conversations/{id}/unarchive`, which takes the same request and returns the same response.",
+        "description": "Unarchives a Chat conversation for the authenticated user only. Unarchiving a conversation that is not archived changes nothing. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted. Legacy route: prefer `POST /2/chat/conversations/{id}/unarchive`, which takes the same request and returns the same response.",
         "externalDocs": {
           "url": "https://developer.x.com/"
         },
@@ -4752,9 +4752,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "tweet.read",
-              "dm.write",
-              "users.read"
+              "dm.write"
             ]
           },
           {
@@ -4765,7 +4765,7 @@
           "Chat"
         ],
         "summary": "Archive a Chat Conversation",
-        "description": "Archives a Chat conversation for the authenticated user only. Archiving an archived conversation changes nothing. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.",
+        "description": "Archives a Chat conversation for the authenticated user only. Archiving an archived conversation changes nothing. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.",
         "externalDocs": {
           "url": "https://developer.x.com/"
         },
@@ -4827,9 +4827,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
               "tweet.read",
-              "users.read"
+              "users.read",
+              "dm.write"
             ]
           },
           {
@@ -4840,7 +4840,7 @@
           "Chat"
         ],
         "summary": "Delete a Chat Conversation",
-        "description": "Deletes a Chat conversation for the authenticated user only; other participants keep it. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Deleting a pending message request's conversation deletes the request, like Delete in the X app.",
+        "description": "Deletes a Chat conversation for the authenticated user only; other participants keep it. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Deleting a pending message request's conversation deletes the request, like Delete in the X app. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.",
         "externalDocs": {
           "url": "https://developer.x.com/"
         },
@@ -4994,8 +4994,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "users.read",
-              "dm.write"
+              "dm.write",
+              "users.read"
             ]
           },
           {
@@ -5068,8 +5068,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "dm.write",
+              "tweet.read",
               "users.read"
             ]
           },
@@ -5143,9 +5143,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.read",
+              "users.read",
               "tweet.read",
-              "users.read"
+              "dm.read"
             ]
           },
           {
@@ -5222,9 +5222,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
+              "users.read",
               "tweet.read",
-              "users.read"
+              "dm.write"
             ]
           },
           {
@@ -5298,8 +5298,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "dm.write",
-              "tweet.read"
+              "tweet.read",
+              "dm.write"
             ]
           },
           {
@@ -5453,8 +5453,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
+              "tweet.read",
               "dm.write"
             ]
           },
@@ -5527,9 +5527,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "dm.write",
               "users.read",
-              "tweet.read",
-              "dm.write"
+              "tweet.read"
             ]
           },
           {
@@ -5601,8 +5601,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
               "users.read",
+              "dm.write",
               "tweet.read"
             ]
           },
@@ -5688,7 +5688,7 @@
           "Chat"
         ],
         "summary": "Turn On Disappearing Messages in a Chat Conversation",
-        "description": "Sets how long new messages in a 1:1 or group Chat conversation last before they disappear, for every participant. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.",
+        "description": "Sets how long new messages in a 1:1 or group Chat conversation last before they disappear, for every participant. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.",
         "externalDocs": {
           "url": "https://developer.x.com/"
         },
@@ -5751,8 +5751,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "tweet.read",
-              "dm.write"
+              "dm.write",
+              "tweet.read"
             ]
           },
           {
@@ -5763,7 +5763,7 @@
           "Chat"
         ],
         "summary": "Turn Off Disappearing Messages in a Chat Conversation",
-        "description": "Stops new messages in a 1:1 or group Chat conversation from disappearing, for every participant. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.",
+        "description": "Stops new messages in a 1:1 or group Chat conversation from disappearing, for every participant. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.",
         "externalDocs": {
           "url": "https://developer.x.com/"
         },
@@ -5826,8 +5826,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "dm.write",
-              "tweet.read"
+              "tweet.read",
+              "dm.write"
             ]
           },
           {
@@ -5838,7 +5838,7 @@
           "Chat"
         ],
         "summary": "Send Chat Message",
-        "description": "Sends a message or reaction to a Chat conversation, which you can find with `participant_query` on Get Chat Conversations. Send it end-to-end encrypted by default: `encoded_message_create_event`, built with the Chat XDK. Plaintext `content` is only a fallback for a 1:1 chat that X Chat can't encrypt: use it only when the recipient's `receives_your_chat` user field (`user.fields=receives_your_chat`) is `unencrypted`. When `content` is refused, nothing is sent and the problem's `detail` says why; HTTP 400 https://api.x.com/2/problems/encryption-required means the chat can be encrypted or is a group, so send it encrypted instead. A recipient you can't message (closed inbox, system account, or a block) returns HTTP 403 https://api.x.com/2/problems/recipient-not-messageable. On an encrypted send, HTTP 400 https://api.x.com/2/problems/conversation-key-out-of-date means the conversation key was rotated (re-fetch via Get Chat Conversation Keys and re-encrypt) and HTTP 400 https://api.x.com/2/problems/recipient-key-changed means a participant registered a newer public key (re-fetch public keys and re-initialize or rotate conversation keys).",
+        "description": "Sends a message or reaction to a Chat conversation, which you can find with `participant_query` on Get Chat Conversations. Send it end-to-end encrypted by default: `encoded_message_create_event`, built with the Chat XDK. Plaintext `content` is only a fallback for a 1:1 chat that X Chat can't encrypt: use it only when the recipient's `receives_your_chat` user field (`user.fields=receives_your_chat`) is `unencrypted`. Enterprise apps can use `content.message` to send a message request to a user who doesn't follow or trust them yet when the recipient's inbox is open; the response sets `is_message_request` to `true` when delivered as a message request. When `content` is refused, nothing is sent and the problem's `detail` says why; HTTP 400 https://api.x.com/2/problems/encryption-required means the chat can be encrypted or is a group, so send it encrypted instead. A recipient you can't message (closed inbox, system account, or a block) returns HTTP 403 https://api.x.com/2/problems/recipient-not-messageable. On an encrypted send, HTTP 400 https://api.x.com/2/problems/conversation-key-out-of-date means the conversation key was rotated (re-fetch via Get Chat Conversation Keys and re-encrypt) and HTTP 400 https://api.x.com/2/problems/recipient-key-changed means a participant registered a newer public key (re-fetch public keys and re-initialize or rotate conversation keys).",
         "externalDocs": {
           "url": "https://developer.x.com/"
         },
@@ -5901,8 +5901,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "dm.write",
-              "users.read"
+              "users.read",
+              "dm.write"
             ]
           },
           {
@@ -5913,7 +5913,7 @@
           "Chat"
         ],
         "summary": "Delete Chat Messages",
-        "description": "Deletes one or more messages from a Chat conversation. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Delete for all removes a message you sent (or, in groups you administer, any message) for every participant; delete for self removes any message only from your own view.",
+        "description": "Deletes one or more messages from a Chat conversation. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Delete for all removes a message you sent (or, in groups you administer, any message) for every participant; delete for self removes any message only from your own view. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.",
         "externalDocs": {
           "url": "https://developer.x.com/"
         },
@@ -5975,8 +5975,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "dm.write",
-              "tweet.read"
+              "tweet.read",
+              "dm.write"
             ]
           },
           {
@@ -5987,7 +5987,7 @@
           "Chat"
         ],
         "summary": "Mute a Chat Conversation",
-        "description": "Mutes notifications for a Chat conversation for the authenticated user only. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.",
+        "description": "Mutes notifications for a Chat conversation for the authenticated user only. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.",
         "externalDocs": {
           "url": "https://developer.x.com/"
         },
@@ -6049,9 +6049,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "dm.read",
               "users.read",
-              "tweet.read",
-              "dm.read"
+              "tweet.read"
             ]
           },
           {
@@ -6129,8 +6129,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "users.read",
-              "dm.write"
+              "dm.write",
+              "users.read"
             ]
           },
           {
@@ -6215,7 +6215,7 @@
           "Chat"
         ],
         "summary": "Update Screen Capture Settings for a Chat Conversation",
-        "description": "Turns screenshot blocking or screenshot detection on or off in a Chat conversation, for every participant. In a group conversation, only admins can change these settings. Each request changes one setting: send either blocking or detection. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.",
+        "description": "Turns screenshot blocking or screenshot detection on or off in a Chat conversation, for every participant. In a group conversation, only admins can change these settings. Each request changes one setting: send either blocking or detection. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies message_event_signature.third_party_app_signature in blocking_action_signatures or detection_action_signatures with all top-level signature fields omitted.",
         "externalDocs": {
           "url": "https://developer.x.com/"
         },
@@ -6277,9 +6277,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "users.read",
-              "dm.write",
-              "tweet.read"
+              "dm.write"
             ]
           },
           {
@@ -6341,9 +6341,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
               "tweet.read",
-              "users.read"
+              "users.read",
+              "dm.write"
             ]
           },
           {
@@ -6354,7 +6354,7 @@
           "Chat"
         ],
         "summary": "Unarchive a Chat Conversation",
-        "description": "Unarchives a Chat conversation for the authenticated user only. Unarchiving a conversation that is not archived changes nothing. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.",
+        "description": "Unarchives a Chat conversation for the authenticated user only. Unarchiving a conversation that is not archived changes nothing. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.",
         "externalDocs": {
           "url": "https://developer.x.com/"
         },
@@ -6429,7 +6429,7 @@
           "Chat"
         ],
         "summary": "Unmute a Chat Conversation",
-        "description": "Unmutes notifications for a Chat conversation for the authenticated user only. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.",
+        "description": "Unmutes notifications for a Chat conversation for the authenticated user only. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.",
         "externalDocs": {
           "url": "https://developer.x.com/"
         },
@@ -6491,9 +6491,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "users.read",
-              "dm.write",
-              "tweet.read"
+              "dm.write"
             ]
           },
           {
@@ -6555,7 +6555,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -6615,7 +6615,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -6691,7 +6691,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -6763,7 +6763,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -6833,9 +6833,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "dm.read",
               "users.read",
-              "dm.read"
+              "tweet.read"
             ]
           },
           {
@@ -6999,8 +6999,8 @@
           {
             "OAuth2UserToken": [
               "dm.write",
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -7063,8 +7063,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.read",
               "users.read",
+              "dm.read",
               "tweet.read"
             ]
           },
@@ -7118,9 +7118,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "dm.write",
-              "tweet.read",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -7277,9 +7277,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "list.read",
               "users.read",
-              "tweet.read"
+              "tweet.read",
+              "list.read"
             ]
           },
           {
@@ -8027,9 +8027,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "dm.write",
-              "users.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -8285,9 +8285,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
-              "dm.write"
+              "dm.write",
+              "tweet.read"
             ]
           },
           {
@@ -8357,8 +8357,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "dm.write",
-              "users.read"
+              "users.read",
+              "dm.write"
             ]
           },
           {
@@ -8426,9 +8426,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.read",
               "tweet.read",
-              "users.read"
+              "users.read",
+              "dm.read"
             ]
           },
           {
@@ -8666,8 +8666,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
-              "dm.read"
+              "dm.read",
+              "dm.write"
             ]
           },
           {
@@ -8724,9 +8724,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "users.read",
               "dm.read",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -9410,10 +9410,10 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "list.read",
               "users.read",
+              "list.write",
               "tweet.read",
-              "list.write"
+              "list.read"
             ]
           },
           {
@@ -9470,9 +9470,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "tweet.read",
-              "list.write",
-              "users.read"
+              "list.write"
             ]
           },
           {
@@ -9601,8 +9601,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
+              "tweet.read",
               "list.write"
             ]
           },
@@ -9674,9 +9674,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "list.read",
               "tweet.read",
-              "users.read",
-              "list.read"
+              "users.read"
             ]
           },
           {
@@ -9770,8 +9770,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "tweet.read",
-              "list.read"
+              "list.read",
+              "tweet.read"
             ]
           },
           {
@@ -9862,8 +9862,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
+              "users.read",
               "list.write"
             ]
           },
@@ -9932,9 +9932,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "list.write",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -10004,9 +10004,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "list.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -10762,7 +10762,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -10822,7 +10822,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -10880,7 +10880,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -10940,7 +10940,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -11013,7 +11013,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -11078,7 +11078,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -11138,7 +11138,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -11213,7 +11213,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -11612,6 +11612,56 @@
         }
       }
     },
+    "/2/notes/quota": {
+      "get": {
+        "security": [
+          {
+            "OAuth2UserToken": [
+              "tweet.read"
+            ]
+          },
+          {
+            "UserToken": []
+          }
+        ],
+        "tags": [
+          "Community Notes"
+        ],
+        "summary": "Get Community Notes Quota",
+        "description": "Retrieves the authenticated Community Notes API writer's current daily writing quota, including the daily writing limit, notes written in the past 24 hours, remaining quota, and whether the writer can currently write notes.",
+        "externalDocs": {
+          "url": "https://communitynotes.x.com/guide/api/overview"
+        },
+        "operationId": "getCommunityNotesQuota",
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetCommunityNotesQuotaResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request has failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/2/notes/search/notes_written": {
       "get": {
         "security": [
@@ -11891,8 +11941,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "tweet.write",
+              "tweet.read",
               "users.read"
             ]
           },
@@ -12025,8 +12075,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "tweet.write",
-              "tweet.read"
+              "tweet.read",
+              "tweet.write"
             ]
           },
           {
@@ -12236,8 +12286,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -12351,8 +12401,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -12482,8 +12532,8 @@
           {
             "OAuth2UserToken": [
               "space.read",
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -12560,9 +12610,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "tweet.read",
               "space.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -12640,8 +12690,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "space.read",
-              "tweet.read"
+              "tweet.read",
+              "space.read"
             ]
           },
           {
@@ -12744,8 +12794,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
+              "tweet.read",
               "space.read"
             ]
           },
@@ -12818,8 +12868,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "users.read",
-              "space.read"
+              "space.read",
+              "users.read"
             ]
           }
         ],
@@ -12911,9 +12961,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "tweet.read",
-              "space.read",
-              "users.read"
+              "space.read"
             ]
           },
           {
@@ -13139,8 +13189,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -13223,8 +13273,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.write",
               "tweet.read",
+              "tweet.write",
               "users.read"
             ]
           },
@@ -13282,8 +13332,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -16922,9 +16972,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.write",
               "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.write"
             ]
           },
           {
@@ -16980,8 +17030,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -17061,8 +17111,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "like.read",
-              "users.read"
+              "users.read",
+              "like.read"
             ]
           },
           {
@@ -17153,8 +17203,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -17276,8 +17326,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -17475,9 +17525,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "tweet.moderate.write",
-              "users.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -17653,8 +17703,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -17730,8 +17780,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -17808,8 +17858,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -18032,9 +18082,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "follows.read",
               "users.read",
-              "follows.read"
+              "tweet.read"
             ]
           },
           {
@@ -18116,8 +18166,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
+              "users.read",
               "follows.read"
             ]
           },
@@ -18253,9 +18303,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "dm.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -18326,8 +18376,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "timeline.read",
-              "tweet.read"
+              "tweet.read",
+              "timeline.read"
             ]
           },
           {
@@ -18418,8 +18468,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -18768,9 +18818,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "block.write",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -18838,9 +18888,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "bookmark.read",
+              "tweet.read",
               "users.read",
-              "tweet.read"
+              "bookmark.read"
             ]
           },
           {
@@ -19088,8 +19138,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "bookmark.write"
+              "bookmark.write",
+              "users.read"
             ]
           }
         ],
@@ -19155,9 +19205,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "bookmark.read",
-              "tweet.read",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -19250,9 +19300,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "bookmark.write",
+              "tweet.read",
               "users.read",
-              "tweet.read"
+              "bookmark.write"
             ]
           }
         ],
@@ -19590,8 +19640,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -19669,9 +19719,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
               "tweet.read",
-              "users.read"
+              "users.read",
+              "dm.write"
             ]
           },
           {
@@ -19729,9 +19779,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "dm.write",
               "tweet.read",
-              "users.read",
-              "dm.write"
+              "users.read"
             ]
           },
           {
@@ -19883,8 +19933,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "list.write",
-              "users.read"
+              "users.read",
+              "list.write"
             ]
           },
           {
@@ -19953,8 +20003,8 @@
           {
             "OAuth2UserToken": [
               "list.write",
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -20024,9 +20074,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
-              "follows.read"
+              "follows.read",
+              "tweet.read"
             ]
           },
           {
@@ -20120,9 +20170,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "follows.read",
               "users.read",
-              "tweet.read",
-              "follows.read"
+              "tweet.read"
             ]
           },
           {
@@ -20284,9 +20334,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "like.read",
+              "users.read",
               "tweet.read",
-              "users.read"
+              "like.read"
             ]
           },
           {
@@ -20385,9 +20435,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
-              "like.write"
+              "like.write",
+              "tweet.read"
             ]
           },
           {
@@ -20456,8 +20506,8 @@
           {
             "OAuth2UserToken": [
               "like.write",
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -20524,9 +20574,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "list.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -20763,9 +20813,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "users.read",
-              "mute.read",
-              "tweet.read"
+              "mute.read"
             ]
           },
           {
@@ -20852,9 +20902,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "mute.write",
-              "tweet.read",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -20923,8 +20973,8 @@
           {
             "OAuth2UserToken": [
               "list.read",
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -21018,8 +21068,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "users.read",
-              "list.read"
+              "list.read",
+              "users.read"
             ]
           },
           {
@@ -21085,8 +21135,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "list.write",
-              "tweet.read"
+              "tweet.read",
+              "list.write"
             ]
           },
           {
@@ -21229,8 +21279,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.read",
               "tweet.read",
+              "dm.read",
               "users.read"
             ]
           },
@@ -21294,8 +21344,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
+              "tweet.read",
               "dm.write"
             ]
           },
@@ -21367,9 +21417,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "tweet.write",
               "users.read",
-              "tweet.write"
+              "tweet.read"
             ]
           },
           {
@@ -21440,9 +21490,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.write",
               "users.read",
-              "tweet.read"
+              "tweet.read",
+              "tweet.write"
             ]
           },
           {
@@ -21771,8 +21821,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -21850,8 +21900,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -22174,9 +22224,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
-              "block.write"
+              "block.write",
+              "users.read"
             ]
           },
           {
@@ -22247,8 +22297,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "follows.write",
-              "tweet.read"
+              "tweet.read",
+              "follows.write"
             ]
           },
           {
@@ -22318,8 +22368,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "mute.write",
+              "users.read",
               "tweet.read"
             ]
           },
@@ -22912,9 +22962,9 @@
               "like.write": "Like and unlike Posts on your behalf.",
               "list.read": "View Lists, members, and followers of Lists you created or are a member of, including private Lists.",
               "list.write": "Create and manage Lists on your behalf.",
+              "media": "Upload and access media, such as photos and videos, on your behalf.",
               "media.library.read": "View your media library, its analytics, and its monetization settings.",
               "media.library.write": "Add media to your media library and manage its monetization settings.",
-              "media.write": "Upload media, such as photos and videos, on your behalf.",
               "mute.read": "View accounts you have muted.",
               "mute.write": "Mute and unmute accounts on your behalf.",
               "offline.access": "Request a refresh token for the app.",
@@ -24339,7 +24389,7 @@
             "pattern": "^[A-Za-z0-9+/=_-]+$"
           },
           "message_event_signature": {
-            "description": "Message event signature supplied with an action signature.",
+            "description": "Message event signature supplied with an action signature. Provide either the top-level signature fields (`signature`, `public_key_version`, `signature_version`) or `third_party_app_signature` alone with all top-level signature fields omitted.",
             "$ref": "#/components/schemas/ArchiveChatConversationActionSignaturesMessageEventSignature"
           },
           "message_id": {
@@ -24355,11 +24405,6 @@
       },
       "ArchiveChatConversationActionSignaturesMessageEventSignature": {
         "type": "object",
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "properties": {
           "message_signing_key_info_list": {
             "type": "array",
@@ -24387,6 +24432,10 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "description": "Signature produced by a connected app signing on behalf of the user in a 1:1 non-self conversation. When present, all top-level signature fields (`signature`, `public_key_version`, `signature_version`, `signing_public_key`) must be omitted.",
+            "$ref": "#/components/schemas/ArchiveChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -24404,6 +24453,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "ArchiveChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "type": "object",
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "properties": {
+          "client_application_id": {
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "owner_user_id": {
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "public_key_version": {
+            "type": "string",
+            "description": "The version of the connected app's public key used for signing.",
+            "pattern": "^[0-9]+$"
+          },
+          "signature": {
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app.",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9+/=_-]+$"
+          },
+          "signature_version": {
+            "type": "string",
+            "description": "The version of the signature algorithm.",
+            "pattern": "^[0-9]+$"
           }
         }
       },
@@ -29381,7 +29466,7 @@
             "pattern": "^[A-Za-z0-9+/=_-]+$"
           },
           "message_event_signature": {
-            "description": "Message event signature supplied with an action signature.",
+            "description": "Message event signature supplied with an action signature. Provide either the top-level signature fields (`signature`, `public_key_version`, `signature_version`) or `third_party_app_signature` alone with all top-level signature fields omitted.",
             "$ref": "#/components/schemas/DeleteChatConversationActionSignaturesMessageEventSignature"
           },
           "message_id": {
@@ -29397,11 +29482,6 @@
       },
       "DeleteChatConversationActionSignaturesMessageEventSignature": {
         "type": "object",
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "properties": {
           "message_signing_key_info_list": {
             "type": "array",
@@ -29429,6 +29509,10 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "description": "Signature produced by a connected app signing on behalf of the user in a 1:1 non-self conversation. When present, all top-level signature fields (`signature`, `public_key_version`, `signature_version`, `signing_public_key`) must be omitted.",
+            "$ref": "#/components/schemas/DeleteChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -29449,6 +29533,42 @@
           }
         }
       },
+      "DeleteChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "type": "object",
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "properties": {
+          "client_application_id": {
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "owner_user_id": {
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "public_key_version": {
+            "type": "string",
+            "description": "The version of the connected app's public key used for signing.",
+            "pattern": "^[0-9]+$"
+          },
+          "signature": {
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app.",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9+/=_-]+$"
+          },
+          "signature_version": {
+            "type": "string",
+            "description": "The version of the signature algorithm.",
+            "pattern": "^[0-9]+$"
+          }
+        }
+      },
       "DeleteChatConversationLegacyActionSignatures": {
         "type": "object",
         "required": [
@@ -29464,7 +29584,7 @@
             "pattern": "^[A-Za-z0-9+/=_-]+$"
           },
           "message_event_signature": {
-            "description": "Message event signature supplied with an action signature.",
+            "description": "Message event signature supplied with an action signature. Provide either the top-level signature fields (`signature`, `public_key_version`, `signature_version`) or `third_party_app_signature` alone with all top-level signature fields omitted.",
             "$ref": "#/components/schemas/DeleteChatConversationLegacyActionSignaturesMessageEventSignature"
           },
           "message_id": {
@@ -29480,11 +29600,6 @@
       },
       "DeleteChatConversationLegacyActionSignaturesMessageEventSignature": {
         "type": "object",
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "properties": {
           "message_signing_key_info_list": {
             "type": "array",
@@ -29512,6 +29627,10 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "description": "Signature produced by a connected app signing on behalf of the user in a 1:1 non-self conversation. When present, all top-level signature fields (`signature`, `public_key_version`, `signature_version`, `signing_public_key`) must be omitted.",
+            "$ref": "#/components/schemas/DeleteChatConversationLegacyActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -29529,6 +29648,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "DeleteChatConversationLegacyActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "type": "object",
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "properties": {
+          "client_application_id": {
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "owner_user_id": {
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "public_key_version": {
+            "type": "string",
+            "description": "The version of the connected app's public key used for signing.",
+            "pattern": "^[0-9]+$"
+          },
+          "signature": {
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app.",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9+/=_-]+$"
+          },
+          "signature_version": {
+            "type": "string",
+            "description": "The version of the signature algorithm.",
+            "pattern": "^[0-9]+$"
           }
         }
       },
@@ -29586,7 +29741,7 @@
             "pattern": "^[A-Za-z0-9+/=_-]+$"
           },
           "message_event_signature": {
-            "description": "Message event signature supplied with an action signature.",
+            "description": "Message event signature supplied with an action signature. Provide either the top-level signature fields (`signature`, `public_key_version`, `signature_version`) or `third_party_app_signature` alone with all top-level signature fields omitted.",
             "$ref": "#/components/schemas/DeleteChatConversationMessageTtlActionSignaturesMessageEventSignature"
           },
           "message_id": {
@@ -29602,11 +29757,6 @@
       },
       "DeleteChatConversationMessageTtlActionSignaturesMessageEventSignature": {
         "type": "object",
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "properties": {
           "message_signing_key_info_list": {
             "type": "array",
@@ -29634,6 +29784,10 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "description": "Signature produced by a connected app signing on behalf of the user in a 1:1 non-self conversation. When present, all top-level signature fields (`signature`, `public_key_version`, `signature_version`, `signing_public_key`) must be omitted.",
+            "$ref": "#/components/schemas/DeleteChatConversationMessageTtlActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -29651,6 +29805,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "DeleteChatConversationMessageTtlActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "type": "object",
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "properties": {
+          "client_application_id": {
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "owner_user_id": {
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "public_key_version": {
+            "type": "string",
+            "description": "The version of the connected app's public key used for signing.",
+            "pattern": "^[0-9]+$"
+          },
+          "signature": {
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app.",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9+/=_-]+$"
+          },
+          "signature_version": {
+            "type": "string",
+            "description": "The version of the signature algorithm.",
+            "pattern": "^[0-9]+$"
           }
         }
       },
@@ -29747,7 +29937,7 @@
             "pattern": "^[A-Za-z0-9+/=_-]+$"
           },
           "message_event_signature": {
-            "description": "Message event signature supplied with an action signature.",
+            "description": "Message event signature supplied with an action signature. Provide either the top-level signature fields (`signature`, `public_key_version`, `signature_version`) or `third_party_app_signature` alone with all top-level signature fields omitted.",
             "$ref": "#/components/schemas/DeleteChatMessagesActionSignaturesMessageEventSignature"
           },
           "message_id": {
@@ -29763,11 +29953,6 @@
       },
       "DeleteChatMessagesActionSignaturesMessageEventSignature": {
         "type": "object",
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "properties": {
           "message_signing_key_info_list": {
             "type": "array",
@@ -29795,6 +29980,10 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "description": "Signature produced by a connected app signing on behalf of the user in a 1:1 non-self conversation. When present, all top-level signature fields (`signature`, `public_key_version`, `signature_version`, `signing_public_key`) must be omitted.",
+            "$ref": "#/components/schemas/DeleteChatMessagesActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -29812,6 +30001,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "DeleteChatMessagesActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "type": "object",
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "properties": {
+          "client_application_id": {
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "owner_user_id": {
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "public_key_version": {
+            "type": "string",
+            "description": "The version of the connected app's public key used for signing.",
+            "pattern": "^[0-9]+$"
+          },
+          "signature": {
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app.",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9+/=_-]+$"
+          },
+          "signature_version": {
+            "type": "string",
+            "description": "The version of the signature algorithm.",
+            "pattern": "^[0-9]+$"
           }
         }
       },
@@ -33204,6 +33429,47 @@
             "items": {
               "$ref": "#/components/schemas/Problem"
             }
+          }
+        }
+      },
+      "GetCommunityNotesQuotaResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/GetCommunityNotesQuotaResponseData"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "GetCommunityNotesQuotaResponseData": {
+        "type": "object",
+        "required": [
+          "daily_writing_limit",
+          "notes_written_in_past_24_hours",
+          "remaining_quota",
+          "can_write_notes"
+        ],
+        "properties": {
+          "can_write_notes": {
+            "type": "boolean",
+            "description": "Whether the writer is currently allowed to create a non-test Community Note."
+          },
+          "daily_writing_limit": {
+            "type": "integer",
+            "description": "Maximum number of Community Notes the writer can create in a rolling 24-hour window."
+          },
+          "notes_written_in_past_24_hours": {
+            "type": "integer",
+            "description": "Number of Community Notes the writer has created in the past 24 hours."
+          },
+          "remaining_quota": {
+            "type": "integer",
+            "description": "Remaining number of Community Notes the writer can create right now."
           }
         }
       },
@@ -38102,7 +38368,7 @@
             "pattern": "^[A-Za-z0-9+/=_-]+$"
           },
           "message_event_signature": {
-            "description": "Message event signature supplied with an action signature.",
+            "description": "Message event signature supplied with an action signature. Provide either the top-level signature fields (`signature`, `public_key_version`, `signature_version`) or `third_party_app_signature` alone with all top-level signature fields omitted.",
             "$ref": "#/components/schemas/MuteChatConversationActionSignaturesMessageEventSignature"
           },
           "message_id": {
@@ -38118,11 +38384,6 @@
       },
       "MuteChatConversationActionSignaturesMessageEventSignature": {
         "type": "object",
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "properties": {
           "message_signing_key_info_list": {
             "type": "array",
@@ -38150,6 +38411,10 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "description": "Signature produced by a connected app signing on behalf of the user in a 1:1 non-self conversation. When present, all top-level signature fields (`signature`, `public_key_version`, `signature_version`, `signing_public_key`) must be omitted.",
+            "$ref": "#/components/schemas/MuteChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -38167,6 +38432,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "MuteChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "type": "object",
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "properties": {
+          "client_application_id": {
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "owner_user_id": {
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "public_key_version": {
+            "type": "string",
+            "description": "The version of the connected app's public key used for signing.",
+            "pattern": "^[0-9]+$"
+          },
+          "signature": {
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app.",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9+/=_-]+$"
+          },
+          "signature_version": {
+            "type": "string",
+            "description": "The version of the signature algorithm.",
+            "pattern": "^[0-9]+$"
           }
         }
       },
@@ -42274,12 +42575,17 @@
       "SendChatMessageResponseData": {
         "type": "object",
         "required": [
-          "encoded_message_event"
+          "encoded_message_event",
+          "is_message_request"
         ],
         "properties": {
           "encoded_message_event": {
             "type": "string",
             "description": "Base64-encoded Thrift message event for the sent message."
+          },
+          "is_message_request": {
+            "type": "boolean",
+            "description": "Whether the message was delivered as a message request rather than directly to the recipient's inbox."
           }
         }
       },
@@ -42873,7 +43179,7 @@
             "pattern": "^[A-Za-z0-9+/=_-]+$"
           },
           "message_event_signature": {
-            "description": "Message event signature supplied with an action signature.",
+            "description": "Message event signature supplied with an action signature. Provide either the top-level signature fields (`signature`, `public_key_version`, `signature_version`) or `third_party_app_signature` alone with all top-level signature fields omitted.",
             "$ref": "#/components/schemas/UnarchiveChatConversationActionSignaturesMessageEventSignature"
           },
           "message_id": {
@@ -42889,11 +43195,6 @@
       },
       "UnarchiveChatConversationActionSignaturesMessageEventSignature": {
         "type": "object",
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "properties": {
           "message_signing_key_info_list": {
             "type": "array",
@@ -42921,6 +43222,10 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "description": "Signature produced by a connected app signing on behalf of the user in a 1:1 non-self conversation. When present, all top-level signature fields (`signature`, `public_key_version`, `signature_version`, `signing_public_key`) must be omitted.",
+            "$ref": "#/components/schemas/UnarchiveChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -42941,6 +43246,42 @@
           }
         }
       },
+      "UnarchiveChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "type": "object",
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "properties": {
+          "client_application_id": {
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "owner_user_id": {
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "public_key_version": {
+            "type": "string",
+            "description": "The version of the connected app's public key used for signing.",
+            "pattern": "^[0-9]+$"
+          },
+          "signature": {
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app.",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9+/=_-]+$"
+          },
+          "signature_version": {
+            "type": "string",
+            "description": "The version of the signature algorithm.",
+            "pattern": "^[0-9]+$"
+          }
+        }
+      },
       "UnarchiveChatConversationLegacyActionSignatures": {
         "type": "object",
         "required": [
@@ -42956,7 +43297,7 @@
             "pattern": "^[A-Za-z0-9+/=_-]+$"
           },
           "message_event_signature": {
-            "description": "Message event signature supplied with an action signature.",
+            "description": "Message event signature supplied with an action signature. Provide either the top-level signature fields (`signature`, `public_key_version`, `signature_version`) or `third_party_app_signature` alone with all top-level signature fields omitted.",
             "$ref": "#/components/schemas/UnarchiveChatConversationLegacyActionSignaturesMessageEventSignature"
           },
           "message_id": {
@@ -42972,11 +43313,6 @@
       },
       "UnarchiveChatConversationLegacyActionSignaturesMessageEventSignature": {
         "type": "object",
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "properties": {
           "message_signing_key_info_list": {
             "type": "array",
@@ -43004,6 +43340,10 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "description": "Signature produced by a connected app signing on behalf of the user in a 1:1 non-self conversation. When present, all top-level signature fields (`signature`, `public_key_version`, `signature_version`, `signing_public_key`) must be omitted.",
+            "$ref": "#/components/schemas/UnarchiveChatConversationLegacyActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -43021,6 +43361,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "UnarchiveChatConversationLegacyActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "type": "object",
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "properties": {
+          "client_application_id": {
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "owner_user_id": {
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "public_key_version": {
+            "type": "string",
+            "description": "The version of the connected app's public key used for signing.",
+            "pattern": "^[0-9]+$"
+          },
+          "signature": {
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app.",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9+/=_-]+$"
+          },
+          "signature_version": {
+            "type": "string",
+            "description": "The version of the signature algorithm.",
+            "pattern": "^[0-9]+$"
           }
         }
       },
@@ -43302,7 +43678,7 @@
             "pattern": "^[A-Za-z0-9+/=_-]+$"
           },
           "message_event_signature": {
-            "description": "Message event signature supplied with an action signature.",
+            "description": "Message event signature supplied with an action signature. Provide either the top-level signature fields (`signature`, `public_key_version`, `signature_version`) or `third_party_app_signature` alone with all top-level signature fields omitted.",
             "$ref": "#/components/schemas/UnmuteChatConversationActionSignaturesMessageEventSignature"
           },
           "message_id": {
@@ -43318,11 +43694,6 @@
       },
       "UnmuteChatConversationActionSignaturesMessageEventSignature": {
         "type": "object",
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "properties": {
           "message_signing_key_info_list": {
             "type": "array",
@@ -43350,6 +43721,10 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "description": "Signature produced by a connected app signing on behalf of the user in a 1:1 non-self conversation. When present, all top-level signature fields (`signature`, `public_key_version`, `signature_version`, `signing_public_key`) must be omitted.",
+            "$ref": "#/components/schemas/UnmuteChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -43367,6 +43742,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "UnmuteChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "type": "object",
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "properties": {
+          "client_application_id": {
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "owner_user_id": {
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "public_key_version": {
+            "type": "string",
+            "description": "The version of the connected app's public key used for signing.",
+            "pattern": "^[0-9]+$"
+          },
+          "signature": {
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app.",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9+/=_-]+$"
+          },
+          "signature_version": {
+            "type": "string",
+            "description": "The version of the signature algorithm.",
+            "pattern": "^[0-9]+$"
           }
         }
       },
@@ -43835,7 +44246,7 @@
             "pattern": "^[A-Za-z0-9+/=_-]+$"
           },
           "message_event_signature": {
-            "description": "Message event signature supplied with an action signature.",
+            "description": "Message event signature supplied with an action signature. Provide either the top-level signature fields (`signature`, `public_key_version`, `signature_version`) or `third_party_app_signature` alone with all top-level signature fields omitted.",
             "$ref": "#/components/schemas/UpdateChatConversationMessageTtlActionSignaturesMessageEventSignature"
           },
           "message_id": {
@@ -43851,11 +44262,6 @@
       },
       "UpdateChatConversationMessageTtlActionSignaturesMessageEventSignature": {
         "type": "object",
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "properties": {
           "message_signing_key_info_list": {
             "type": "array",
@@ -43883,6 +44289,10 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "description": "Signature produced by a connected app signing on behalf of the user in a 1:1 non-self conversation. When present, all top-level signature fields (`signature`, `public_key_version`, `signature_version`, `signing_public_key`) must be omitted.",
+            "$ref": "#/components/schemas/UpdateChatConversationMessageTtlActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -43900,6 +44310,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "UpdateChatConversationMessageTtlActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "type": "object",
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "properties": {
+          "client_application_id": {
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "owner_user_id": {
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "public_key_version": {
+            "type": "string",
+            "description": "The version of the connected app's public key used for signing.",
+            "pattern": "^[0-9]+$"
+          },
+          "signature": {
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app.",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9+/=_-]+$"
+          },
+          "signature_version": {
+            "type": "string",
+            "description": "The version of the signature algorithm.",
+            "pattern": "^[0-9]+$"
           }
         }
       },
@@ -43965,7 +44411,7 @@
             "pattern": "^[A-Za-z0-9+/=_-]+$"
           },
           "message_event_signature": {
-            "description": "Message event signature supplied with an action signature.",
+            "description": "Message event signature supplied with an action signature. Provide either the top-level signature fields (`signature`, `public_key_version`, `signature_version`) or `third_party_app_signature` alone with all top-level signature fields omitted.",
             "$ref": "#/components/schemas/UpdateChatConversationScreenCaptureBlockingActionSignaturesMessageEventSignature"
           },
           "message_id": {
@@ -43981,11 +44427,6 @@
       },
       "UpdateChatConversationScreenCaptureBlockingActionSignaturesMessageEventSignature": {
         "type": "object",
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "properties": {
           "message_signing_key_info_list": {
             "type": "array",
@@ -44013,6 +44454,10 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "description": "Signature produced by a connected app signing on behalf of the user in a 1:1 non-self conversation. When present, all top-level signature fields (`signature`, `public_key_version`, `signature_version`, `signing_public_key`) must be omitted.",
+            "$ref": "#/components/schemas/UpdateChatConversationScreenCaptureBlockingActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -44033,6 +44478,42 @@
           }
         }
       },
+      "UpdateChatConversationScreenCaptureBlockingActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "type": "object",
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "properties": {
+          "client_application_id": {
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "owner_user_id": {
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "public_key_version": {
+            "type": "string",
+            "description": "The version of the connected app's public key used for signing.",
+            "pattern": "^[0-9]+$"
+          },
+          "signature": {
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app.",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9+/=_-]+$"
+          },
+          "signature_version": {
+            "type": "string",
+            "description": "The version of the signature algorithm.",
+            "pattern": "^[0-9]+$"
+          }
+        }
+      },
       "UpdateChatConversationScreenCaptureDetectionActionSignatures": {
         "type": "object",
         "required": [
@@ -44048,7 +44529,7 @@
             "pattern": "^[A-Za-z0-9+/=_-]+$"
           },
           "message_event_signature": {
-            "description": "Message event signature supplied with an action signature.",
+            "description": "Message event signature supplied with an action signature. Provide either the top-level signature fields (`signature`, `public_key_version`, `signature_version`) or `third_party_app_signature` alone with all top-level signature fields omitted.",
             "$ref": "#/components/schemas/UpdateChatConversationScreenCaptureDetectionActionSignaturesMessageEventSignature"
           },
           "message_id": {
@@ -44064,11 +44545,6 @@
       },
       "UpdateChatConversationScreenCaptureDetectionActionSignaturesMessageEventSignature": {
         "type": "object",
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "properties": {
           "message_signing_key_info_list": {
             "type": "array",
@@ -44096,6 +44572,10 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "description": "Signature produced by a connected app signing on behalf of the user in a 1:1 non-self conversation. When present, all top-level signature fields (`signature`, `public_key_version`, `signature_version`, `signing_public_key`) must be omitted.",
+            "$ref": "#/components/schemas/UpdateChatConversationScreenCaptureDetectionActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -44113,6 +44593,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "UpdateChatConversationScreenCaptureDetectionActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "type": "object",
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "properties": {
+          "client_application_id": {
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "owner_user_id": {
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner.",
+            "pattern": "^[0-9]{1,19}$"
+          },
+          "public_key_version": {
+            "type": "string",
+            "description": "The version of the connected app's public key used for signing.",
+            "pattern": "^[0-9]+$"
+          },
+          "signature": {
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app.",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9+/=_-]+$"
+          },
+          "signature_version": {
+            "type": "string",
+            "description": "The version of the signature algorithm.",
+            "pattern": "^[0-9]+$"
           }
         }
       },
